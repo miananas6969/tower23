@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🎊 Emoji Party!</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      height: 100vh;
+      cursor: pointer;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: spin 2s linear infinite, bounce 3s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-100px); }
+    }
+
+    #title {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 2rem;
+      font-family: Comic Sans MS, cursive;
+      text-shadow: 2px 2px 10px hotpink;
+      animation: colorchange 2s infinite alternate;
+    }
+
+    @keyframes colorchange {
+      0% { color: hotpink; }
+      50% { color: yellow; }
+      100% { color: lime; }
+    }
+  </style>
+</head>
+<body>
+  <div id="title">🎉 Click Anywhere for Emoji Party! 🎉</div>
+
+  <script>
+    const emojis = ["😂","🤣","😜","🥳","🎉","🍕","🍔","🍟","🐱","🐶","🐵","🦄","👻","💩","🔥","🌈"];
+
+    document.body.addEventListener("click", e => {
+      const emoji = document.createElement("div");
+      emoji.classList.add("emoji");
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = e.clientX + "px";
+      emoji.style.top = e.clientY + "px";
+      emoji.style.fontSize = (Math.random() * 50 + 20) + "px";
+
+      // random color glow
+      emoji.style.filter = `drop-shadow(0 0 10px hsl(${Math.random()*360},100%,50%))`;
+
+      document.body.appendChild(emoji);
+
+      // random movement
+      let dx = (Math.random() - 0.5) * 10;
+      let dy = (Math.random() - 0.5) * 10;
+
+      function move() {
+        const rect = emoji.getBoundingClientRect();
+        if (rect.left <= 0 || rect.right >= window.innerWidth) dx *= -1;
+        if (rect.top <= 0 || rect.bottom >= window.innerHeight) dy *= -1;
+        emoji.style.left = rect.left + dx + "px";
+        emoji.style.top = rect.top + dy + "px";
+        requestAnimationFrame(move);
+      }
+      move();
+    });
+  </script>
+</body>
+</html>
